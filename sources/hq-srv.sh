@@ -41,9 +41,11 @@ EOF
 echo "Authorized Access Only!" > /etc/openssh/banner
 systemctl restart sshd
 
-# настройка DNS (через dnsmasq)
+# устройства dnsmasq и tzdata
 apt-get update
-apt-get install -y dnsmasq
+apt-get install -y dnsmasq tzdata
+
+# настройка DNS (через dnsmasq)
 cat > /etc/dnsmasq.conf << EOF
 no-hosts
 server=77.88.8.8
@@ -65,6 +67,4 @@ EOF
 systemctl enable --now dnsmasq
 
 # настройка часового пояса
-apt-get update
-apt-get install -y tzdata
 timedatectl set-timezone Europe/Moscow

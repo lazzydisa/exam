@@ -210,18 +210,18 @@ enable
 enable
   conf t
     !
-    ! настройка имени устройства
+    !   настройка имени устройства
     !
     hostname br-rtr
     ip domain-name au.team.irpo
     !
-    ! настройка интерфейса
+    !   настройка интерфейса
     !
     interface int1
       ip address 192.168.0.1/28
       exit
     !
-    ! настройка портов (ge0, ge1)
+    !   настройка портов (ge0, ge1)
     !
     port ge1
       service-instance ge1/vl999
@@ -231,7 +231,7 @@ enable
         exit
       exit
     !
-    ! настройка доступа в интернет
+    !   настройка доступа в интернет
     !
     interface isp
       ip address 172.16.2.2/28
@@ -241,7 +241,7 @@ enable
       service-instance ge0/isp
       exit
     !
-    ! создание локальной учетной записи
+    !   создание локальной учетной записи
     !
     username net_admin
       password P@ssw0rd
@@ -252,7 +252,7 @@ enable
       ip tunnel 172.16.1.2 172.16.2.2 mode gre
       exit
     !
-    ! динамическая маршрутизация
+    !   динамическая маршрутизация
     !
     router ospf 1
       ospf router-id 10.10.10.2
@@ -266,7 +266,7 @@ enable
       ip ospf message-digest-key 1 md5 P@ssw0rd
       exit
     !
-    ! динамическая трансляция адресов
+    !   динамическая трансляция адресов
     !
     interface isp
       ip nat outside
@@ -277,7 +277,7 @@ enable
     ip nat pool BR-Net 192.168.0.1-192.168.0.14
     ip nat source dynamic inside-to-outside pool BR-Net overload interface isp
     !
-    ! настройка часового пояса
+    !   настройка часового пояса
     !
     ntp timezone utc+3
     exit
@@ -329,9 +329,11 @@ EOF
 echo "Authorized Access Only!" > /etc/openssh/banner
 systemctl restart sshd
 
-# настройка DNS (через dnsmasq)
+# установка dnsmasq и tzdata
 apt-get update
-apt-get install -y dnsmasq
+apt-get install -y dnsmasq tzdata
+
+# настройка DNS (через dnsmasq)
 cat > /etc/dnsmasq.conf << EOF
 no-hosts
 server=77.88.8.8
@@ -353,8 +355,6 @@ EOF
 systemctl enable --now dnsmasq
 
 # настройка часового пояса
-apt-get update
-apt-get install -y tzdata
 timedatectl set-timezone Europe/Moscow
 ```
 
@@ -390,7 +390,7 @@ systemctl restart network
 useradd sshuser -u 2026
 passwd sshuser
 usermod -aG wheel sshuser
-echo "sshuser ALL(ALL:ALL) NOPASSWD: ALL" >> /etc/sudoers
+echo "sshuser ALL(ALL:ALL) NOPASSWD: ALL" >> /etc/sudoers # лучше использовать visudo
 
 # настройка ssh
 cat >> /etc/openssh/sshd_config << EOF
