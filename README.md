@@ -209,14 +209,20 @@ enable
 ```cisco
 enable
   conf t
+    !
     ! настройка имени устройства
+    !
     hostname br-rtr
     ip domain-name au.team.irpo
+    !
     ! настройка интерфейса
+    !
     interface int1
       ip address 192.168.0.1/28
       exit
+    !
     ! настройка портов (ge0, ge1)
+    !
     port ge1
       service-instance ge1/vl999
         encapsulation dot1q 999 exact
@@ -224,7 +230,9 @@ enable
         connect ip interface vl999
         exit
       exit
+    !
     ! настройка доступа в интернет
+    !
     interface isp
       ip address 172.16.2.2/28
       exit
@@ -232,7 +240,9 @@ enable
     port ge0
       service-instance ge0/isp
       exit
+    !
     ! создание локальной учетной записи
+    !
     username net_admin
       password P@ssw0rd
       role admin
@@ -241,7 +251,9 @@ enable
       ip address 10.10.10.2/30
       ip tunnel 172.16.1.2 172.16.2.2 mode gre
       exit
+    !
     ! динамическая маршрутизация
+    !
     router ospf 1
       ospf router-id 10.10.10.2
       passive-interface default
@@ -253,7 +265,9 @@ enable
       ip ospf authentication message-digest
       ip ospf message-digest-key 1 md5 P@ssw0rd
       exit
+    !
     ! динамическая трансляция адресов
+    !
     interface isp
       ip nat outside
       exit
@@ -262,7 +276,9 @@ enable
       exit
     ip nat pool BR-Net 192.168.0.1-192.168.0.14
     ip nat source dynamic inside-to-outside pool BR-Net overload interface isp
+    !
     ! настройка часового пояса
+    !
     ntp timezone utc+3
     exit
   wr mem
